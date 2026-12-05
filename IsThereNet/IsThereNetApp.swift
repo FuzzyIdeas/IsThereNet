@@ -33,7 +33,7 @@ private func mainAsyncAfter(_ duration: TimeInterval, _ action: @escaping () -> 
 }
 
 func mainActor(_ action: @escaping @MainActor () -> Void) {
-    Task.init { await MainActor.run { action() }}
+    Task { await MainActor.run { action() }}
 }
 
 @MainActor
@@ -264,7 +264,7 @@ private func log(_ message: String) {
 
         switch path.status {
         case .satisfied, .requiresConnection:
-            log("Internet connection: CHECKING")
+            log(keepStatus ? "Network interfaces changed to \(interfaces.sorted().joined(separator: ", ")), restarting fping" : "Internet connection: CHECKING")
             startPingMonitor(keepStatus: keepStatus)
         case .unsatisfied:
             log("Internet connection: OFF")
@@ -280,7 +280,9 @@ private func log(_ message: String) {
             log("Internet connection: \(path.status)")
         }
     }
-    monitor!.start(queue: DispatchQueue.global())
+    // A serial queue, so path updates are handled one at a time and in order: the OFF and ON blocks that they
+    // send to the main queue then run in the order the updates came in
+    monitor!.start(queue: .main)
 
     #if !DEBUG
         setupLaunchAtLogin()
@@ -339,11 +341,12 @@ func startPingMonitor(keepStatus: Bool = false) {
                 // fping can stop getting replies for good (e.g. a VPN or firewall drops its ICMP session)
                 // while a fresh one gets them right away, so restart it instead of staying red forever
                 consecutiveTimeouts += 1
-                if consecutiveTimeouts >= max(3, Int((STALE_PING_RESTART_SECONDS / max(CONFIG.pingIntervalSeconds, 0.1)).rounded())) {
+                let maxTimeouts = max(3, Int((STALE_PING_RESTART_SECONDS / max(CONFIG.pingIntervalSeconds, 0.1)).rounded()))
+                if consecutiveTimeouts >= maxTimeouts {
                     consecutiveTimeouts = 0
                     DispatchQueue.main.async {
                         guard process === proc else { return }
-                        log("No ping replies for \(STALE_PING_RESTART_SECONDS.intround)s, restarting fping")
+                        log("No reply to the last \(maxTimeouts) pings, restarting fping")
                         startPingMonitor(keepStatus: true)
                     }
                 }
@@ -429,7 +432,9 @@ struct IsThereNetApp: App {
 
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
 
-    var body: some Scene { Settings { EmptyView() }}
+    var body: some Scene {
+        Settings { EmptyView() }
+    }
 
     private let updaterController: SPUStandardUpdaterController
 }
@@ -499,17 +504,20 @@ private struct ColorsConfig: Codable, Equatable {
     var disconnected: String? = "systemRed"
     var slow: String? = "systemYellow"
 
-    var connectedColor: NSColor { connected != nil
-        ? NSColor(colorCode: connected!) ?? NSColor(systemColorName: connected!) ?? .systemGreen
-        : .systemGreen
+    var connectedColor: NSColor {
+        connected != nil
+            ? NSColor(colorCode: connected!) ?? NSColor(systemColorName: connected!) ?? .systemGreen
+            : .systemGreen
     }
-    var disconnectedColor: NSColor { disconnected != nil
-        ? NSColor(colorCode: disconnected!) ?? NSColor(systemColorName: disconnected!) ?? .systemRed
-        : .systemRed
+    var disconnectedColor: NSColor {
+        disconnected != nil
+            ? NSColor(colorCode: disconnected!) ?? NSColor(systemColorName: disconnected!) ?? .systemRed
+            : .systemRed
     }
-    var slowColor: NSColor { slow != nil
-        ? NSColor(colorCode: slow!) ?? NSColor(systemColorName: slow!) ?? .systemYellow
-        : .systemYellow
+    var slowColor: NSColor {
+        slow != nil
+            ? NSColor(colorCode: slow!) ?? NSColor(systemColorName: slow!) ?? .systemYellow
+            : .systemYellow
     }
 }
 
@@ -519,9 +527,15 @@ private struct SoundsConfig: Codable, Equatable {
     var slow: String? = "" // e.g. "Submerge"
     var volume: Float? = 0.7 // relative to system volume, 0.0 - 1.0
 
-    var connectedSound: NSSound? { connected != nil ? sound(named: connected!) : nil }
-    var disconnectedSound: NSSound? { disconnected != nil ? sound(named: disconnected!) : nil }
-    var slowSound: NSSound? { slow != nil ? sound(named: slow!) : nil }
+    var connectedSound: NSSound? {
+        connected != nil ? sound(named: connected!) : nil
+    }
+    var disconnectedSound: NSSound? {
+        disconnected != nil ? sound(named: disconnected!) : nil
+    }
+    var slowSound: NSSound? {
+        slow != nil ? sound(named: slow!) : nil
+    }
 
     func sound(named name: String) -> NSSound? {
         guard let s = NSSound(named: name) ?? NSSound(named: SONOMA_TO_ORIGINAL_SOUND_NAMES[name] ?? "") ?? NSSound(contentsOfFile: name.expandingTildeInPath, byReference: true) else {
@@ -665,11 +679,15 @@ extension NSSound {
 }
 
 extension Double {
-    var intround: Int { Int(rounded()) }
+    var intround: Int {
+        Int(rounded())
+    }
 }
 
 extension TimeInterval {
-    var ms: Int { (self * 1000).intround }
+    var ms: Int {
+        (self * 1000).intround
+    }
 }
 
 extension NSWindow {
@@ -683,7 +701,9 @@ extension NSWindow {
 }
 
 extension NSAppearance {
-    var isDark: Bool { name == .vibrantDark || name == .darkAqua }
+    var isDark: Bool {
+        name == .vibrantDark || name == .darkAqua
+    }
 }
 
 extension String {
