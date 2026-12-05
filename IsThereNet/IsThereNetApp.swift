@@ -981,6 +981,7 @@ class Window {
         } else {
             let box = NSBox(frame: lineFrame)
             box.boxType = .custom
+            box.borderWidth = 0
             box.fillColor = color
 
             box.shadow = NSShadow()
