@@ -3,6 +3,24 @@
     <channel>
         <title>IsThereNet</title>
         <item>
+            <title>1.7.2</title>
+            <pubDate>Sat, 05 Dec 2026 10:21:55 +0200</pubDate>
+            <link>https://lowtechguys.com/istherenet</link>
+            <sparkle:fullReleaseNotesLink>https://github.com/FuzzyIdeas/IsThereNet/releases</sparkle:fullReleaseNotesLink>
+            <sparkle:version>1.7.2</sparkle:version>
+            <sparkle:shortVersionString>1.7.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
+            <sparkle:releaseNotesLink>https://files.lowtechguys.com/ReleaseNotes/IsThereNet-1.7.2.html</sparkle:releaseNotesLink>
+            <enclosure url="https://files.lowtechguys.com/releases/IsThereNet-1.7.2.dmg" length="1681459" type="application/octet-stream" sparkle:edSignature="edZQ2dIRt3tendoRpRcz8dTBhTRuvVezsxfE9c8ncRU2ZBnqL2Vivlc6AWcTrtTk2rDvDIP/Pq/GFiW2bfHOBg=="/>
+            <sparkle:deltas>
+                <enclosure url="https://files.lowtechguys.com/releases/IsThereNet1.7.2-1.7.1.delta" sparkle:deltaFrom="1.7.1" length="682154" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="864784" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="UR50yj+wnRIcMotz4xJg6AxWW58JCVxsgDg62rVaWOKhxREqXC2dta3M64C8iYM78UHDggTb/zqcaMNsfwhaCw=="/>
+                <enclosure url="https://files.lowtechguys.com/releases/IsThereNet1.7.2-1.7.0.delta" sparkle:deltaFrom="1.7.0" length="689882" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="864784" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="pf22MAcXvhOAJl0WiDBPPqJb4UihmUgRR7pzKfORFQ0zq9LEWulX7c3iqsa9/vyvnG5UUKW8Tq1+0pwHTNQwAw=="/>
+                <enclosure url="https://files.lowtechguys.com/releases/IsThereNet1.7.2-1.6.2.delta" sparkle:deltaFrom="1.6.2" length="682094" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="864784" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="HcKhwzriMXtfPVQRDzNUItvjwbPKzEstSz6Pvo1rqy+nEAOa9AgWIuuWBeZDHIEIqcJkvS54cJEDBor/HoNiCw=="/>
+                <enclosure url="https://files.lowtechguys.com/releases/IsThereNet1.7.2-1.6.1.delta" sparkle:deltaFrom="1.6.1" length="702466" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="865040" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="oILHZiBDIkr+uq3b6+2bYWr6z8ZYWN3CUYeWNOaUXu1kX3rKJbyS1zmpbAavfS9nrkYFrC7NWfAG9JqdgXpgAw=="/>
+                <enclosure url="https://files.lowtechguys.com/releases/IsThereNet1.7.2-1.6.delta" sparkle:deltaFrom="1.6" length="701394" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="865040" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="zqbmKtKT2q5OfbHXTv/+XhGP3HoTURXpcpl/YGujCKmKQUxIHKG60P0AW/QEJn79+xXCmZKd4+dPZro7B+C9Bw=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>1.7.1</title>
             <pubDate>Tue, 14 Jan 2025 17:28:33 +0200</pubDate>
             <link>https://lowtechguys.com/istherenet</link>
@@ -13,10 +31,10 @@
             <sparkle:releaseNotesLink>https://files.lowtechguys.com/ReleaseNotes/IsThereNet-1.7.1.html</sparkle:releaseNotesLink>
             <enclosure url="https://files.lowtechguys.com/releases/IsThereNet-1.7.1.dmg" length="2469402" type="application/octet-stream" sparkle:edSignature="Irsjg1/DxpXLhJdvsOwejIgCxvhMgC/eOQtyIKftU8eoiZfuZTgdSPtY11zf/kgVNaRVqf1iXgF3RfVZ/rO7CQ=="/>
             <sparkle:deltas>
-                <enclosure url="https://files.lowtechguys.com/releases/IsThereNet1.7.1-1.7.0.delta" sparkle:deltaFrom="1.7.0" length="63634" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="864784" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="3zUWiYs7pXfdtRsk5dgR2XcSS7rAokoQp0AhE6Ij5XxLVo+ghJMiy/Ho5Q9VYTKOAVTgScnn4dXoIdiQ97q9CA=="/>
-                <enclosure url="https://files.lowtechguys.com/releases/IsThereNet1.7.1-1.6.2.delta" sparkle:deltaFrom="1.6.2" length="43994" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="864784" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="zEvkWAf3OM3toDzICIyr4aiOHx4JQHaSF8GZPxvc3zf1kROJjhaEjSUL3Pw0ijRmHAa7ukMIJtHbWsw3eOH5Dg=="/>
-                <enclosure url="https://files.lowtechguys.com/releases/IsThereNet1.7.1-1.6.1.delta" sparkle:deltaFrom="1.6.1" length="98258" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="865040" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="Qzl81ZV14CJDLAtsLAvl7Vmnyi0Lkv1j+BIawHdlBvOL6VmlEFLkRsvtxSurg7KumhtOK7sPtA28xqHygUgPDg=="/>
-                <enclosure url="https://files.lowtechguys.com/releases/IsThereNet1.7.1-1.6.delta" sparkle:deltaFrom="1.6" length="98062" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="865040" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="reDpsx9mmUQDYZcAR/0OTlhq496ddv7Hvfj4+UF+Kf7/BlAXODZcA8k4GMcfAMI/vv4yDqguP4KUyW7cBer0Bg=="/>
+                <enclosure url="https://files.lowtechguys.com/releases/IsThereNet1.7.1-1.7.0.delta" sparkle:deltaFrom="1.7.0" length="63634" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="864784" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="3zUWiYs7pXfdtRsk5dgR2XcSS7rAokoQp0AhE6Ij5XxLVo+ghJMiy/Ho5Q9VYTKOAVTgScnn4dXoIdiQ97q9CA=="/>
+                <enclosure url="https://files.lowtechguys.com/releases/IsThereNet1.7.1-1.6.2.delta" sparkle:deltaFrom="1.6.2" length="43994" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="864784" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="zEvkWAf3OM3toDzICIyr4aiOHx4JQHaSF8GZPxvc3zf1kROJjhaEjSUL3Pw0ijRmHAa7ukMIJtHbWsw3eOH5Dg=="/>
+                <enclosure url="https://files.lowtechguys.com/releases/IsThereNet1.7.1-1.6.1.delta" sparkle:deltaFrom="1.6.1" length="98258" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="865040" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="Qzl81ZV14CJDLAtsLAvl7Vmnyi0Lkv1j+BIawHdlBvOL6VmlEFLkRsvtxSurg7KumhtOK7sPtA28xqHygUgPDg=="/>
+                <enclosure url="https://files.lowtechguys.com/releases/IsThereNet1.7.1-1.6.delta" sparkle:deltaFrom="1.6" length="98062" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="865040" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="reDpsx9mmUQDYZcAR/0OTlhq496ddv7Hvfj4+UF+Kf7/BlAXODZcA8k4GMcfAMI/vv4yDqguP4KUyW7cBer0Bg=="/>
             </sparkle:deltas>
         </item>
         <item>
@@ -34,6 +52,7 @@
                 <enclosure url="https://files.lowtechguys.com/releases/IsThereNet1.7.0-1.6.1.delta" sparkle:deltaFrom="1.6.1" length="62442" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="865040" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="ebs/xpvwYw7eP5m5yPm4XZAN5lWQTh/8mqPfVqQS7JouiiTJlQi+COvhmCnhRXPjcOSCeZBaUdh0se+N89cfAA=="/>
                 <enclosure url="https://files.lowtechguys.com/releases/IsThereNet1.7.0-1.6.delta" sparkle:deltaFrom="1.6" length="62122" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="865040" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,en" sparkle:edSignature="D3HEZzDZ5Jyd5p7MIiJxt+wQkh2WY7nXc9bgmsfUVlQAFT9AhL3ONEfIOoRhiOVSyc82AhDfqBT5+71RXhnoDg=="/>
             </sparkle:deltas>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
         </item>
         <item>
             <title>1.6.2</title>
