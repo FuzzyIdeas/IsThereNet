@@ -43,6 +43,7 @@ That IP was chosen for multiple reasons:
 - it's unlikely to be blocked by firewalls
 - it should not sell your data to advertisers like Google's `8.8.8.8` does
 
+Some networks block ping. On those, IsThereNet checks if it can open a TCP connection to port 443 of the same IP instead. It does that only on a network where ping didn't get a single reply since the network connected, so a ping that stops getting replies on a network where it worked still turns the line red. IsThereNet goes back to ping as soon as ping gets a reply, or when the network changes.
 
 ## Uh.. how do I quit this app?
 
@@ -62,9 +63,26 @@ If you want to monitor more complex network conditions, you can use a few differ
 
 IsThereNet logs internet connection status changes to:
 
-- the system log (accessible via Console.app)
-- to a file in `~/.logs/istherenet.log`
-- to the command line if you run the binary directly
+- the system log, under the `com.lowtechguys.IsThereNet` subsystem
+- the command line, if you run the binary directly
+
+The output of `shellCommandOnStatusChange` is logged to the system log too, under the `ShellCommand` category.
+
+To follow the log in the Terminal:
+
+```sh
+log stream --predicate 'subsystem == "com.lowtechguys.IsThereNet"'
+```
+
+To read the entries of the last day:
+
+```sh
+log show --last 1d --predicate 'subsystem == "com.lowtechguys.IsThereNet"'
+```
+
+In Console.app, search for `subsystem:com.lowtechguys.IsThereNet`.
+
+> *IsThereNet used to write log files in `~/.logs`. It doesn't write there anymore, so that folder can be deleted if no other app uses it.*
 
 ## Config
 
@@ -98,8 +116,28 @@ The config file looks like this:
     "disconnected" : "systemRed"
   },
   "pingTimeoutSeconds" : 1,
+  "pingMethod" : "icmp",
+  "pingURL" : "",
+  "lineHeight" : 2,
+  "lineGradient" : false,
   "screen": "all",
   "launchAtLogin": true,
   "shellCommandOnStatusChange" : "echo 'Status changed to: '$STATUS' with ping time:' $PING_TIME"
 }
 ```
+
+### Line
+
+- `lineHeight`: thickness of the line, in points
+- `lineGradient`: when `true`, the line fades from its color to transparent, from the top edge of the screen down
+
+### HTTP check
+
+To check a website instead of pinging an IP, set `pingMethod` to `"http"` and `pingURL` to the address of the website:
+
+```json
+  "pingMethod" : "http",
+  "pingURL" : "https://www.apple.com",
+```
+
+IsThereNet then sends a `HEAD` request to that URL every `pingIntervalSeconds`. Any HTTP response counts as connected, even an error like 404 or 503, and the ping time is the time between sending the request and getting the response. No response within `pingTimeoutSeconds` counts as disconnected.
