@@ -161,6 +161,7 @@ private var menubarIcon: NSStatusItem?
 private var lastColor: NSColor?
 private var lastHideAfter: TimeInterval?
 private var lastStatus: NWPath.Status?
+private var lastInterfaces: Set<String> = []
 private var lastPingStatus: PingStatus? {
     didSet {
         guard let lastPingStatus, lastPingStatus != oldValue else { return }
@@ -185,7 +186,6 @@ private var monitor: NWPathMonitor?
 @MainActor private var process: Process? {
     didSet {
         oldValue?.terminate()
-        lastPingStatus = nil
     }
 }
 @MainActor private var observers: [AnyCancellable] = []
@@ -251,20 +251,28 @@ private func log(_ message: String) {
 
     monitor = NWPathMonitor()
     monitor!.pathUpdateHandler = { path in
-        guard path.status != lastStatus else {
+        // A VPN coming up or going down, or switching Wi-Fi/Ethernet, keeps the status `.satisfied`
+        // but changes the interfaces, and the running fping can be left without replies on the old route
+        let interfaces = Set(path.availableInterfaces.map(\.name))
+        guard path.status != lastStatus || (path.status == .satisfied && interfaces != lastInterfaces) else {
             return
         }
+        // Same status, only the interfaces changed: restart fping quietly, without re-announcing the status
+        let keepStatus = path.status == lastStatus
         lastStatus = path.status
+        lastInterfaces = interfaces
 
         switch path.status {
         case .satisfied, .requiresConnection:
             log("Internet connection: CHECKING")
-            startPingMonitor()
+            startPingMonitor(keepStatus: keepStatus)
         case .unsatisfied:
             log("Internet connection: OFF")
 
-            mainActor {
+            // Same queue as startPingMonitor, so a quick OFF -> ON can't kill the fping that ON started
+            DispatchQueue.main.async {
                 process = nil
+                lastPingStatus = nil
                 pingRestartTask = nil
                 drawColoredTopLine(PingStatus.timedOut.color, hideAfter: PingStatus.timedOut.hideAfter, sound: PingStatus.timedOut.sound)
             }
@@ -289,11 +297,16 @@ func setupLaunchAtLogin() {
     }
 }
 
-func startPingMonitor() {
+func startPingMonitor(keepStatus: Bool = false) {
     DispatchQueue.main.async {
         pingRestartTask = nil
+        if !keepStatus {
+            lastPingStatus = nil
+        }
+        consecutiveTimeouts = 0
 
-        process = Process()
+        let proc = Process()
+        process = proc
         process!.launchPath = FPING
         process!.arguments = ["--loop", "--size", "12", "--timeout", "\(CONFIG.pingTimeoutSeconds.ms)", "--interval", "\(CONFIG.pingIntervalSeconds.ms)", CONFIG.pingIP]
         process!.qualityOfService = .userInteractive
@@ -304,6 +317,8 @@ func startPingMonitor() {
             guard let line = String(data: fh.availableData, encoding: .utf8), !line.isEmpty else {
                 fh.readabilityHandler = nil
                 DispatchQueue.main.async {
+                    // An fping we replaced or stopped on purpose ends here too: leave its successor alone
+                    guard process === proc else { return }
                     process = nil
                     pingRestartTask = mainAsyncAfter(5) { startPingMonitor() }
                 }
@@ -321,6 +336,18 @@ func startPingMonitor() {
              */
 
             if line.contains("timed out") {
+                // fping can stop getting replies for good (e.g. a VPN or firewall drops its ICMP session)
+                // while a fresh one gets them right away, so restart it instead of staying red forever
+                consecutiveTimeouts += 1
+                if consecutiveTimeouts >= max(3, Int((STALE_PING_RESTART_SECONDS / max(CONFIG.pingIntervalSeconds, 0.1)).rounded())) {
+                    consecutiveTimeouts = 0
+                    DispatchQueue.main.async {
+                        guard process === proc else { return }
+                        log("No ping replies for \(STALE_PING_RESTART_SECONDS.intround)s, restarting fping")
+                        startPingMonitor(keepStatus: true)
+                    }
+                }
+
                 fastCounter = MAX_COUNTS
                 slowCounter = MAX_COUNTS
 
@@ -332,6 +359,7 @@ func startPingMonitor() {
                 }
 
             } else if let match = MS_REGEX_PATTERN.firstMatch(in: line, options: [], range: NSRange(location: 0, length: line.count)), let ms = Double((line as NSString).substring(with: match.range(at: 1))) {
+                consecutiveTimeouts = 0
                 guard let status = lastPingStatus, status != .timedOut else {
                     slowCounter = MAX_COUNTS
                     fastCounter = MAX_COUNTS
@@ -377,6 +405,7 @@ func startPingMonitor() {
 }
 
 private var slowCounter = MAX_COUNTS
+private var consecutiveTimeouts = 0
 private var timeoutCounter = MAX_COUNTS
 private var fastCounter = MAX_COUNTS
 private var pingRestartTask: DispatchWorkItem? {
@@ -409,6 +438,7 @@ struct IsThereNetApp: App {
 
 private let MS_REGEX_PATTERN: NSRegularExpression = try! NSRegularExpression(pattern: "([0-9.]+) ms", options: [])
 private let MAX_COUNTS = 2
+private let STALE_PING_RESTART_SECONDS = 60.0
 private let FPING = Bundle.main.path(forResource: "fping", ofType: nil)!
 private let LOG_PATH =
     URL(fileURLWithPath: NSHomeDirectory())
